@@ -1,0 +1,11 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fffaf5;
+}
+
+/* main grows, so the footer always sits at the bottom */
+.layout-main {
+  flex: 1;
+}

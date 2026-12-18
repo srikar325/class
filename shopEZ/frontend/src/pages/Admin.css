@@ -1,0 +1,280 @@
+.admin-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.admin-wrap .notice {
+  margin-bottom: 16px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.admin-head h2 {
+  font-size: 26px;
+  color: #1c1917;
+}
+
+.admin-card {
+  margin-bottom: 22px;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #fde4cf;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(124, 45, 18, 0.08);
+}
+
+.admin-card h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  color: #1c1917;
+}
+
+.admin-card h4 {
+  margin: 26px 0 12px;
+  font-size: 15px;
+  color: #44403c;
+}
+
+/* ---------- Buttons ---------- */
+.admin-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.admin-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.admin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  box-shadow: 0 8px 18px rgba(234, 88, 12, 0.3);
+}
+
+.admin-btn-ghost {
+  color: #ea580c;
+  background: #fff;
+  border: 2px solid #fdba74;
+}
+
+.admin-btn-ghost:hover:not(:disabled) {
+  background: #fff1e6;
+}
+
+.admin-btn-danger {
+  color: #dc2626;
+  background: #fff;
+  border: 2px solid #fecaca;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  background: #fdecea;
+}
+
+.admin-btn-small {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* ---------- Product table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  padding: 10px 12px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: uppercase;
+  color: #78716c;
+  border-bottom: 1px solid #fde4cf;
+}
+
+.admin-table td {
+  padding: 12px;
+  font-size: 14px;
+  vertical-align: middle;
+  color: #292524;
+  border-bottom: 1px solid #fff1e6;
+}
+
+.admin-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.cell-name {
+  font-weight: 600;
+}
+
+.cell-sub {
+  font-size: 12px;
+  color: #78716c;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-empty {
+  padding: 40px 10px;
+  text-align: center;
+  color: #78716c;
+}
+
+/* ---------- Form ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #57534e;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1c1917;
+  background: #fdf3ea;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.form-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+}
+
+.field-error {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: #dc2626;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #292524;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #ea580c;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.cat-image-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cat-preview {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.cat-card {
+  padding: 16px;
+  text-align: center;
+  background: #fffaf5;
+  border: 1px solid #fde4cf;
+  border-radius: 18px;
+}
+
+.cat-card-image {
+  display: block;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 10px;
+  object-fit: cover;
+  border-radius: 50%;
+  font-size: 34px;
+}
+
+.cat-card .row-actions {
+  justify-content: center;
+}

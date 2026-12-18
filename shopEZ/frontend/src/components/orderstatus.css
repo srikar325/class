@@ -1,0 +1,105 @@
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.status-placed {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.status-processing {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
+.status-shipped {
+  color: #6b21a8;
+  background: #f3e8ff;
+}
+
+.status-delivered {
+  color: #166534;
+  background: #e7f8ee;
+}
+
+.status-cancelled {
+  color: #b3261e;
+  background: #fdecea;
+}
+
+/* ---------- Progress tracker ---------- */
+.tracker {
+  display: flex;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.tracker li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a8a29e;
+}
+
+/* The line between two steps */
+.tracker li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: #fde4cf;
+}
+
+.tracker li:first-child::before {
+  display: none;
+}
+
+.tracker-dot {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a8a29e;
+  background: #fff;
+  border: 3px solid #fde4cf;
+  border-radius: 50%;
+}
+
+.tracker li.done,
+.tracker li.current {
+  color: #292524;
+}
+
+.tracker li.done::before,
+.tracker li.current::before {
+  background: #ea580c;
+}
+
+.tracker li.done .tracker-dot {
+  color: #fff;
+  background: #ea580c;
+  border-color: #ea580c;
+}
+
+.tracker li.current .tracker-dot {
+  color: #ea580c;
+  border-color: #ea580c;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+}

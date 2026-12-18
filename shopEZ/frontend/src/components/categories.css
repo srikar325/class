@@ -1,0 +1,155 @@
+.cat-grid-home {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.cat-card-home {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  border-radius: 26px;
+  box-shadow: 0 14px 30px rgba(124, 45, 18, 0.14);
+  opacity: 0;
+  animation: catRise 0.6s ease forwards;
+  animation-delay: calc(var(--i) * 0.08s);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cat-card-home:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 46px rgba(124, 45, 18, 0.28);
+}
+
+@keyframes catRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The image (or the placeholder) fills the whole card */
+.cat-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  font-size: 64px;
+  transition: transform 0.6s;
+}
+
+.cat-card-home:hover .cat-img {
+  transform: scale(1.1);
+}
+
+/* Dark fade so the white text is always readable */
+.cat-card-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 25, 23, 0) 40%,
+    rgba(28, 25, 23, 0.85) 100%
+  );
+  transition: opacity 0.3s;
+}
+
+/* A light shine that sweeps across on hover */
+.cat-card-home::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  z-index: 2;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.cat-card-home:hover::after {
+  left: 130%;
+  transition: left 0.8s;
+}
+
+.cat-info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  padding: 18px 18px 20px;
+}
+
+.cat-info h3 {
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: capitalize;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cat-shop {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.cat-card-home:hover .cat-shop,
+.cat-card-home:focus-visible .cat-shop {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Touch screens have no hover, so always show the button */
+@media (hover: none) {
+  .cat-shop {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cat-grid-home {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cat-card-home {
+    border-radius: 20px;
+  }
+
+  .cat-info h3 {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card-home {
+    opacity: 1;
+    animation: none;
+  }
+}

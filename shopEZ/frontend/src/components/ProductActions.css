@@ -1,0 +1,174 @@
+/* ---------- "Added" state of the button ---------- */
+.shop-btn.pa-added {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.32);
+}
+
+/* ---------- Popup card ---------- */
+.cart-toast {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: 1000;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 16px 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #fde4cf;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(124, 45, 18, 0.25);
+  animation: toastIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cart-toast-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 14px;
+  color: #a8a29e;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-toast-close:hover {
+  color: #1c1917;
+}
+
+.cart-toast-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 18px;
+}
+
+.cart-toast-tick {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: #22c55e;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.cart-toast-img {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.cart-toast-text {
+  min-width: 0;
+}
+
+.cart-toast-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.cart-toast-name {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1917;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cart-toast-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #78716c;
+}
+
+.cart-toast-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cart-toast-view,
+.cart-toast-continue {
+  flex: 1;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cart-toast-view {
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  border: none;
+}
+
+.cart-toast-continue {
+  color: #ea580c;
+  background: #fff;
+  border: 2px solid #fdba74;
+}
+
+/* Thin bar that shrinks while the popup waits to close */
+.cart-toast-bar {
+  height: 4px;
+  margin: 14px -16px 0;
+  background: #fde4cf;
+}
+
+.cart-toast-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ea580c, #f59e0b);
+  animation-name: toastBar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes toastBar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+/* On phones the popup spans the top of the screen */
+@media (max-width: 600px) {
+  .cart-toast {
+    top: 76px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}

@@ -1,0 +1,7 @@
+.safe-image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+}

@@ -1,0 +1,260 @@
+/* ---------- Page background: soft animated orange gradient ---------- */
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ea580c, #f97316, #fb923c, #fbbf24);
+  background-size: 300% 300%;
+  animation: gradientMove 14s ease infinite;
+}
+
+/* Decorative blurred circles behind the card */
+.signup-page::before,
+.signup-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.signup-page::before {
+  width: 320px;
+  height: 320px;
+  background: #fde68a;
+  top: -80px;
+  left: -80px;
+}
+
+.signup-page::after {
+  width: 380px;
+  height: 380px;
+  background: #dc2626;
+  bottom: -120px;
+  right: -100px;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ---------- Glass card ---------- */
+.signup-form {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 34px 30px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(124, 45, 18, 0.35);
+  animation: cardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Small "ShopEZ" badge above the heading */
+.signup-form::before {
+  content: "ShopEZ";
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.4);
+}
+
+.signup-form h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #ea580c, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Form fields ---------- */
+.signup-form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  color: #57534e;
+}
+
+.signup-form input {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1c1917;
+  background: #fdf3ea;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.signup-form input::placeholder {
+  color: #a8a29e;
+}
+
+.signup-form input:hover {
+  background: #fcebdc;
+}
+
+.signup-form input:focus {
+  outline: none;
+  background: #fff;
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+}
+
+/* ---------- Button ---------- */
+.signup-form button {
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: linear-gradient(135deg, #ea580c, #f97316 50%, #f59e0b);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(234, 88, 12, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+}
+
+.signup-form button:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(234, 88, 12, 0.5);
+}
+
+.signup-form button:active {
+  transform: translateY(0);
+}
+
+.signup-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Messages ---------- */
+.error {
+  color: #dc2626;
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-top: 6px;
+  padding-left: 4px;
+  animation: fadeIn 0.3s ease;
+}
+
+.server-error,
+.success {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+
+.server-error {
+  color: #b3261e;
+  background: #fdecea;
+  border-left: 4px solid #dc2626;
+}
+
+.success {
+  color: #166534;
+  background: #e7f8ee;
+  border-left: 4px solid #22c55e;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Bottom link ---------- */
+.switch-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #78716c;
+}
+
+.switch-text a {
+  color: #ea580c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  .signup-form {
+    padding: 32px 22px 24px;
+    border-radius: 20px;
+  }
+
+  .signup-form h2 {
+    font-size: 22px;
+  }
+}
+/* ---------- Account page lines ---------- */
+.account-line {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #57534e;
+}
